@@ -1,0 +1,109 @@
+{
+  "name": "osrs-stats",
+  "displayName": "OSRS Stats",
+  "description": "Your OSRS stats in VS Code, via http://wiseoldman.net/.",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "osrs",
+          "title": "OSRS",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "osrs": [
+        {
+          "id": "osrsNow",
+          "name": "Stats",
+          "icon": "media/icon.svg"
+        },
+        {
+          "id": "osrsDay",
+          "name": "Today",
+          "icon": "media/icon.svg"
+        },
+        {
+          "id": "osrsWeek",
+          "name": "This Week",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "osrs.refresh",
+        "title": "OSRS: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "osrs.setUsername",
+        "title": "OSRS: Set Username",
+        "icon": "$(account)"
+      }
+    ],
+    "configuration": {
+      "title": "OSRS Stats",
+      "properties": {
+        "osrs.username": {
+          "type": "string",
+          "default": "",
+          "description": "Your OSRS name."
+        }
+      }
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "osrs.refresh",
+          "when": "view == osrsNow",
+          "group": "navigation@1"
+        },
+        {
+          "command": "osrs.setUsername",
+          "when": "view == osrsNow",
+          "group": "navigation@2"
+        },
+        {
+          "command": "osrs.refresh",
+          "when": "view == osrsDay",
+          "group": "navigation@1"
+        },
+        {
+          "command": "osrs.setUsername",
+          "when": "view == osrsDay",
+          "group": "navigation@2"
+        },
+        {
+          "command": "osrs.refresh",
+          "when": "view == osrsWeek",
+          "group": "navigation@1"
+        },
+        {
+          "command": "osrs.setUsername",
+          "when": "view == osrsWeek",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . -w"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
